@@ -14,6 +14,8 @@ On 29 December 2026, a Nikon Z8 running 04.99.g9 recorded **945 distinct 8268 ×
 
 G9 averages each complete group of four consecutive readings from the nominal 1 kHz gyro FIFO. All four vectors contribute to the output at the estimated midpoint. In this take, 20,108 packets contributed and one was left outside a complete group. The portable writer applies the existing three-axis calibration to the sum and divides once to retain fractional input counts. Its 1,024-entry independent queue holds about 4.1 seconds at the target rate. The Body VR reference has its own queue. [Portable writer patch](../src/gyro-g9.patch)
 
+The 04.99.g9 source release includes the camera port and the Open Gate recording path. [G9 gyro source](../firmware/gyro) · [Open Gate source](../firmware/open_gate) · [Verification](../firmware/README.md)
+
 ## Video and stabilization
 
 The NEV and MP4 had continuous 50p timestamps. All 945 RAW frames decoded and had distinct picture hashes and sampled green-plane signatures. The earlier repeating row-pattern check and broad dark-frame check both passed. NEV audio covered the full 18.90 seconds. These results cover one short take on one camera.

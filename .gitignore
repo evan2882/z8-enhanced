@@ -3,6 +3,9 @@
 .DS_Store
 __pycache__/
 *.py[cod]
+*.main
+*.o
+*.elf
 *.[bB][iI][nN]
 *.[nN][eE][vV]
 *.[nN][eE][fF]

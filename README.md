@@ -1,11 +1,17 @@
-# Nikon Z8 N-RAW gyro research
+# Z8 Enhanced
 
-**G9 camera result.** One 18.90-second 8.3K Open Gate 50p take recorded 945 distinct RAW pictures and an independent gyro track averaging **248.709 Hz**. Gyroflow imported all 5,027 readings. This update includes the G9 sidecar checker, portable writer changes, and measurements. [G9 test report](docs/camera-g9.md) · [Measurements](docs/camera-g9.json)
+Nikon Z8 source for **8.3K Open Gate 50p** and **250 Hz independent gyro logging**. The 04.99.g9 camera test recorded 945 distinct RAW pictures over 18.90 seconds. Gyroflow imported all 5,027 readings from the independent track, which averaged 248.709 Hz. [Camera test report](docs/camera-g9.md) · [Measurements](docs/camera-g9.json)
+
+| Feature | Source |
+| --- | --- |
+| 8.3K Open Gate 50p | [Driver 7 sensor setup, timing, correction, menu and Stop](firmware/open_gate) |
+| G9 gyro | [Camera IMU reader, FIFO averaging, linker and sidecar writer](firmware/gyro) |
+| Verification | [Local LLVM build and feature checks](firmware/README.md) |
 
 ## ⚠️ Experimental and not thoroughly tested. Use with extreme caution.
 
 > [!WARNING]
-> **Do not rely on G8 for paid, critical, or unrepeatable shoots.** Camera testing covered only two short 23.976 fps N-RAW clips on one Nikon Z8 with one lens. Long takes, other camera bodies, firmware versions, and recording modes remain unverified. Passing the desktop tests gives no assurance of reliable camera operation.
+> **Do not rely on these builds for paid, critical, or unrepeatable shoots.** Camera testing covered two short 23.976 fps G8 clips and one 18.90-second 50p G9 clip. Long takes, other camera bodies, firmware versions, and recording modes remain unverified. Passing the desktop tests gives no assurance of reliable camera operation.
 >
 > **Experimental camera firmware can stop recording, corrupt footage, or leave the camera unable to start.** Downgrade and recovery are unverified. If you already use an experimental build, back up your footage, use a spare card, and play back short test recordings before relying on it.
 >
@@ -13,7 +19,7 @@
 
 ## G8 reference
 
-G8 recorded a separate 120 Hz gyro stream alongside N-RAW on one Nikon Z8 with Sport VR enabled. This repository contains the portable GCSV writer, desktop log checker, host tests, and measured camera results. Run the checker and tests on a computer. The camera interface and firmware installer are outside this repository’s scope.
+G8 recorded a separate 120 Hz gyro stream alongside N-RAW on one Nikon Z8 with Sport VR enabled. Its portable writer and host tests are available under [src](src) and [tests](tests).
 
 | On-camera result | DSC_0912 | DSC_0913 |
 | --- | ---: | ---: |

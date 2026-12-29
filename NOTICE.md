@@ -10,11 +10,13 @@ Publication changes, 29 December 2026. The portable writer, header, host tests a
 
 G9 publication, 29 December 2026. The portable writer and header changes are derived from the local 04.99.g9 build. The checker adds support for its 250 Hz FIFO sidecar. The G9 report records the camera measurements and the Gyroflow comparison settings. [Portable writer patch](src/gyro-g9.patch) · [G9 report](docs/camera-g9.md)
 
+Z8 Enhanced source publication, 29 December 2026. The Open Gate source adds Driver 7 setup, full-height correction, the recording selector, and the preview return for the project’s 04.98.p0 and 04.99.g9 builds. The G9 source adds the camera-side FIFO reader and Body VR integration. The shared layout headers derive from the local z8-extended worktree, retaining YCX81’s upstream credit. The standalone assembly linker adapts the relocation code in NikonFirmwarePatch v0.5.2 by Xinmiao Zhao and contributors. Python imports and input handling were adapted for this repository’s offline verifier. [Source overview](firmware/README.md) · [NikonFirmwarePatch notices](https://github.com/XinmiaoZhao/NikonFirmwarePatch/blob/v0.5.2/NOTICE.md)
+
 ## Firmware provenance and validation tools
 
 | Project | Role |
 | --- | --- |
-| [XinmiaoZhao/NikonFirmwarePatch v0.5.2](https://github.com/XinmiaoZhao/NikonFirmwarePatch/releases/tag/v0.5.2) | The existing firmware used for camera testing inherited video-format changes from this release (`b01d1a6ab7c4db0db5419e74cc57f4c0366f84cf`) through the restored 04.76.p0 baseline. No NikonFirmwarePatch code is distributed here. |
+| [XinmiaoZhao/NikonFirmwarePatch v0.5.2](https://github.com/XinmiaoZhao/NikonFirmwarePatch/releases/tag/v0.5.2) | The camera-test firmware inherited video-format changes from this release (`b01d1a6ab7c4db0db5419e74cc57f4c0366f84cf`) through restored 04.76.p0. The published assembly relocation helper derives from the same release. |
 | [WonderLantern/z8-qemu at d50b07d](https://github.com/WonderLantern/z8-qemu/commit/d50b07dbaeebae45b2cff936e5bfcd85251ac1fd) and [QEMU 11.1.1](https://github.com/qemu/qemu/tree/v11.1.1) | Earlier G1 emulator runs used this WonderLantern revision. These results covered simulated card writes and partial recording behavior. |
 | [YCX81/z8-qemu](https://github.com/YCX81/z8-qemu) | z8-extended lists this companion repository. The pinned emulator revision for the G1 runs is credited to WonderLantern above. |
 | [Unicorn 2.1.4](https://github.com/unicorn-engine/unicorn/releases/tag/2.1.4) | Earlier ARM writer and timing replays used Unicorn with simulated peripherals. The C host tests here use an in-memory harness. |
