@@ -1,0 +1,151 @@
+{
+  "input": "DSC_0911",
+  "fit_seconds": [
+    10.5,
+    24
+  ],
+  "fit_max_body_dps": 52,
+  "fit_only_lag_us": 2750,
+  "zero_dps": [
+    -22.528253,
+    -1.000072,
+    -1.238741
+  ],
+  "matrix_q14": [
+    [
+      17062,
+      476,
+      -257
+    ],
+    [
+      302,
+      16116,
+      81
+    ],
+    [
+      -295,
+      -104,
+      16482
+    ]
+  ],
+  "intercept_q14": [
+    6300217,
+    377177,
+    223922
+  ],
+  "held_out_seconds": [
+    24,
+    40.55
+  ],
+  "held_out_rows_xyz": [
+    1274,
+    1831,
+    1743
+  ],
+  "median_absolute_error_dps_before": [
+    22.54446,
+    1.01913,
+    1.27603
+  ],
+  "median_absolute_error_dps_after": [
+    0.20868,
+    0.2084,
+    0.14071
+  ],
+  "reference": "Unclipped Body VR at matched times. Same take, no independent physical ground truth.",
+  "quiet_windows": [
+    {
+      "seconds": [
+        0.25,
+        0.75
+      ],
+      "before_x_dps": -22.47823,
+      "after_x_dps": 0.03649
+    },
+    {
+      "seconds": [
+        9.75,
+        10.75
+      ],
+      "before_x_dps": -22.57284,
+      "after_x_dps": -0.04126
+    }
+  ],
+  "raw_counts_round_trip": true,
+  "peak_abs_dps": [
+    285.73,
+    784.33,
+    154.89
+  ],
+  "package_sha256": "1936d36117f32505ac8ddabdf8418d11415f95bb92b9ea87158c6c2ccdb4d5c8",
+  "input_sha256": "19ba86f47223f09041486a7f8a7e477078b4981356ea5ddbe3b42d70db547b2d",
+  "output_sha256": "73efdea948f3bef5e2ae603aaa684e1ab55c66daca7419b48df69e7bb1f4462c",
+  "camera_tested": false,
+  "rows": 4870,
+  "timestamps_unchanged": true,
+  "extreme_cases": 10,
+  "video": {
+    "consistent_with_image_motion": false,
+    "reasons": [
+      "fit correlation below 0.85",
+      "fit angular gain outside 0.8 to 1.2",
+      "fit residual exceeds 45 percent of optical variation",
+      "held_out angular gain outside 0.8 to 1.2"
+    ],
+    "consistent_as_labeled": false,
+    "candidate_gyroflow_1_7_1_preset": null,
+    "candidate_orientation": "xYz",
+    "header_orientation": "xYz",
+    "agrees_with_header": true,
+    "axis_score_margin": 0.38287655898658113,
+    "log_time_minus_video_time_ms": 400.0,
+    "log_first_ms": 151.341,
+    "gyroflow_offset_if_first_sample_zero_ms": -248.659,
+    "search_limit_ms": 800,
+    "grid_step_ms": 1,
+    "frames_compared": 791,
+    "first_frame_interval_s": 0.9592916666666667,
+    "last_frame_interval_s": 38.99729166666666,
+    "axes": {
+      "fit": {
+        "pan_left": {
+          "correlation": 0.993144280567481,
+          "optical_per_log": 1.169020195256032,
+          "rms_error_rad_s": 0.19191655011265657
+        },
+        "tilt_down": {
+          "correlation": 0.9842232699575142,
+          "optical_per_log": 1.0664879680634538,
+          "rms_error_rad_s": 0.09252422672183425
+        },
+        "roll_ccw_from_behind": {
+          "correlation": 0.819635071207382,
+          "optical_per_log": 0.6316905383830344,
+          "rms_error_rad_s": 0.09433228629857296
+        }
+      },
+      "held_out": {
+        "pan_left": {
+          "correlation": 0.9922759640013626,
+          "optical_per_log": 1.269873306644487,
+          "rms_error_rad_s": 0.28583794807720564
+        },
+        "tilt_down": {
+          "correlation": 0.9780206983796843,
+          "optical_per_log": 1.0396628898365932,
+          "rms_error_rad_s": 0.09533564056947617
+        },
+        "roll_ccw_from_behind": {
+          "correlation": 0.9845630749504899,
+          "optical_per_log": 0.9410756172234768,
+          "rms_error_rad_s": 0.0990311444202205
+        }
+      }
+    },
+    "physical_provenance_verified": false
+  },
+  "gyroflow": {
+    "rows": 4870,
+    "time_and_signed_xyz_match": true
+  }
+}

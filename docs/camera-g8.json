@@ -1,0 +1,656 @@
+{
+  "date": "2026-12-27",
+  "decision": "Keep 04.76.g8 with fixed profile z8_0911_v1. Defer adaptive bias correction.",
+  "build": {
+    "identity": "04.76.g8",
+    "source_identity": "04.76.p0",
+    "base_package_sha256": "2b31020d1d5fcfaa85c1763c6936e95c49d70a3951a7d8efac5e125b465274a3",
+    "build_id": "0x29522b83",
+    "package_filename": "Z_8_0476.bin",
+    "package_bytes": 99051117,
+    "package_sha256": "1936d36117f32505ac8ddabdf8418d11415f95bb92b9ea87158c6c2ccdb4d5c8",
+    "main_sha256": "49ee81d90aa0ebe65cf0df62639e71cfc961e534bd200eab0f849ffff308c160",
+    "eg_module_including_crc_sha256": "af0bc98c18efa6f4a281ff4aecb272b05b61496d63fb2fd0ea47d676f438d7cd",
+    "non_main_modules_unchanged": true,
+    "payload_bytes": 20304,
+    "payload_sha256": "d4b477a467e195da285997f6c8a1b25008406e36695429d2d863aefff0c9a35d",
+    "compiler": "Homebrew clang version 21.1.8",
+    "source_commit": "6d16397a5a5d5f028a8a1e08dd688560d94f729b",
+    "manifest_sha256": "0a02e9ca454d290921190a214a21a35f6a81a9abb3947ffd16c93eb0b539a886",
+    "profile_sha256": "e32d97f91647388117fb6da87e03d07ef4737c26e8e02998be27c32854a4305b",
+    "card_bin_matches": true
+  },
+  "test": {
+    "camera_tested": true,
+    "markers": [
+      "FWEXT/",
+      "GYRO120.ON",
+      "GYRORAW.ON"
+    ],
+    "orientation": "xYz",
+    "gyroflow_version": "1.6.3",
+    "axes": [
+      "X (yaw)",
+      "Y (negative pitch)",
+      "Z (roll)"
+    ],
+    "reference": "Body VR per axis, absolute rate strictly below 52 deg/s",
+    "compare_from_us": 150000,
+    "compare_r_at_body_plus_us": 2750,
+    "early_before_s": 6.0,
+    "later_from_s": 6.5,
+    "median_signed_difference": "G8 R file minus Body VR in R file coordinates",
+    "counts_recovered_and_reencoded": true,
+    "proxy_size": [
+      1920,
+      1080
+    ],
+    "proxy_fps": "24000/1001",
+    "tracking_passes": [
+      {
+        "tag": "standard",
+        "dimensions": [
+          640,
+          360
+        ],
+        "hfov_degrees": 69.241
+      },
+      {
+        "tag": "narrow",
+        "dimensions": [
+          640,
+          360
+        ],
+        "hfov_degrees": 58.5
+      },
+      {
+        "tag": "three-two",
+        "dimensions": [
+          600,
+          400
+        ],
+        "hfov_degrees": 69.241
+      }
+    ],
+    "fast_pan_median_abs_order": [
+      "Body VR",
+      "G8 R file",
+      "proxy rotation"
+    ],
+    "fast_pan_selection": "Frame-pair mean pan magnitude above 70 deg/s on R and 60 deg/s on Body VR",
+    "fast_pan_match": "Same sign on R and video, video magnitude above 66 deg/s",
+    "stationary_bias_verified": false,
+    "absolute_gain_verified": false,
+    "stabilization_quality_verified": false
+  },
+  "takes": {
+    "DSC_0912": {
+      "camera": {
+        "Model": "NIKON Z 8",
+        "Software": "NIKON Z 8 Ver.04.76",
+        "VideoFrameRate": 23.976,
+        "Duration": "15.77 s",
+        "FrameWidth": 4128,
+        "FrameHeight": 2752,
+        "ImageWidth": 4140,
+        "ImageHeight": 2756,
+        "ExposureTime": "1/125",
+        "FocalLength": "26.0 mm",
+        "LensModel": "NIKKOR Z 26mm f/2.8",
+        "VibrationReduction": "On",
+        "VRMode": "Sport",
+        "ElectronicVR": "Off"
+      },
+      "sha256": {
+        "DSC_0912.GCSV": "4d595dfd9cdbd195277fa1a9e66673649815728d38108a900f765ffa5e658441",
+        "DSC_0912R.GCSV": "e854991afa10bf922b54ce48b052a61205fb6e47929583b3336035c2a527008d",
+        "DSC_0912.GYR": "27c50d807926bdfaa6a6d643c1e4377e7a0200fc98c1f9c363fc331d7a863f45",
+        "DSC_0912.MP4": "3dad863d191271dfb89ac85b600f60e5112982a428b35dafd1f33a95a971018e",
+        "DSC_0912.NEV": "a08f76f247e606b066b9ba83e589c7510c84e223c52eb79326fedf1b1d36fa80"
+      },
+      "check": {
+        "movie": "DSC_0912.NEV",
+        "movie_bytes": 814246912,
+        "issues": [],
+        "diagnostic": {
+          "file_open_us": 6951535,
+          "file_close_us": 24380236,
+          "replies": 2076,
+          "valid_intervals": 2075,
+          "invalid_time": 0,
+          "gaps": 0,
+          "overflow": 0,
+          "error": 0,
+          "alarm_posts": 2075,
+          "short_retries": 5,
+          "restarts": 0,
+          "last_stop": 1,
+          "measured_delays": 2074,
+          "delay_sum_us": 2402418,
+          "peak_delay_us": 2575,
+          "near_limit_pitch": 96,
+          "near_limit_yaw": 125,
+          "near_limit_roll": 0,
+          "raw_status": 7,
+          "raw_id": 66,
+          "raw_config": 1571,
+          "raw_restored": 1,
+          "raw_rows": 2075,
+          "raw_error": 0,
+          "raw_fifo": 2,
+          "raw_packets": 17201,
+          "raw_backlog": 28,
+          "raw_slow": 440,
+          "raw_peak_us": 26374,
+          "raw_phase_us": 2109,
+          "raw_wait_flags": 0
+        },
+        "log": {
+          "firmware": "04.76.g8",
+          "orientation": "yxz",
+          "sync": "NEV_open",
+          "origin_us": 0,
+          "requested_hz": 120,
+          "mean_hz_after_500ms": 119.982,
+          "intervals_7_to_11ms_percent": 100.0,
+          "largest_interval_after_500ms_us": 10132,
+          "longest_slow_run_after_500ms": 0,
+          "samples_at_65_dps": {
+            "pitch": 96,
+            "yaw": 125,
+            "roll": 0
+          },
+          "rows": 2075,
+          "first_us": 44319,
+          "last_us": 17332098,
+          "span_s": 17.287779,
+          "mean_hz": 119.969,
+          "smallest_interval_us": 7516,
+          "largest_interval_us": 10132,
+          "rates_vary": true
+        },
+        "independent_gyro": {
+          "status": "streaming",
+          "who_am_i": "0x42",
+          "power_before": "0x23",
+          "gyro_config": "0x6",
+          "axes": "Gyroflow xYz, camera-calibrated Q4 counts",
+          "calibration": "z8_0911_v1",
+          "file": "DSC_0912R.GCSV",
+          "rows": 2075,
+          "mean_hz": 120.0,
+          "largest_gap_us": 9261,
+          "clock": "fifo_estimated_us",
+          "end_shortfall_us": 14773,
+          "span_s": 17.283327,
+          "first_us": 130601,
+          "last_us": 17413928,
+          "intervals_7_to_11ms_percent": 100.0,
+          "changed_rows": 2073,
+          "rows_over_66_dps": 245,
+          "abs_peak_dps_xyz": [
+            107.99,
+            118.18,
+            37.12
+          ]
+        },
+        "status": "structure_ok"
+      },
+      "import_test": {
+        "rows": 2075,
+        "max_error_us": 1.0,
+        "max_error_dps": 1.4210854715202004e-14
+      },
+      "interval_range_ms": [
+        7.768,
+        9.261
+      ],
+      "errors_dps": {
+        "rows": [
+          1886,
+          1819,
+          2062
+        ],
+        "native_med_abs": [
+          22.5347,
+          1.13728,
+          1.76508
+        ],
+        "g8_med_abs": [
+          0.10404,
+          0.24538,
+          0.28833
+        ],
+        "g8_signed": [
+          -0.07542,
+          -0.21388,
+          -0.28101
+        ],
+        "correlation": [
+          0.99985,
+          0.999803,
+          0.998847
+        ]
+      },
+      "early_dps": {
+        "rows": [
+          702,
+          702,
+          702
+        ],
+        "native_med_abs": [
+          22.54729,
+          1.17614,
+          2.23037
+        ],
+        "g8_med_abs": [
+          0.05253,
+          0.18069,
+          0.98605
+        ],
+        "g8_signed": [
+          -0.02232,
+          -0.17943,
+          -0.98605
+        ],
+        "correlation": [
+          0.997582,
+          0.995344,
+          0.936687
+        ]
+      },
+      "later_dps": {
+        "rows": [
+          1124,
+          1057,
+          1300
+        ],
+        "native_med_abs": [
+          22.45055,
+          0.94371,
+          1.60147
+        ],
+        "g8_med_abs": [
+          0.18452,
+          0.32022,
+          0.18281
+        ],
+        "g8_signed": [
+          -0.15537,
+          -0.25903,
+          -0.17264
+        ],
+        "correlation": [
+          0.99987,
+          0.999822,
+          0.99985
+        ]
+      },
+      "optical": {
+        "n": 334,
+        "total": 377,
+        "mapping": [
+          "xYz",
+          "xYz",
+          "xYz"
+        ],
+        "fit": {
+          "consistent_with_image_motion": false,
+          "reasons": [
+            "fit correlation below 0.85",
+            "fit angular gain outside 0.8 to 1.2",
+            "fit residual exceeds 45 percent of optical variation",
+            "held_out angular gain outside 0.8 to 1.2",
+            "held_out residual exceeds 45 percent of optical variation"
+          ],
+          "consistent_as_labeled": false,
+          "candidate_gyroflow_1_7_1_preset": null,
+          "candidate_orientation": "xYz",
+          "header_orientation": "xYz",
+          "agrees_with_header": true,
+          "axis_score_margin": 0.24172097379439283,
+          "log_time_minus_video_time_ms": 383.0,
+          "log_first_ms": 130.601,
+          "gyroflow_offset_if_first_sample_zero_ms": -252.399,
+          "search_limit_ms": 800,
+          "grid_step_ms": 1,
+          "frames_compared": 311,
+          "first_frame_interval_s": 0.9592916666666667,
+          "last_frame_interval_s": 15.724041666666666,
+          "axes": {
+            "fit": {
+              "pan_left": {
+                "correlation": 0.6132960617568053,
+                "optical_per_log": 0.5064656965027152,
+                "rms_error_rad_s": 0.06521947657118814
+              },
+              "tilt_down": {
+                "correlation": 0.9862665929479664,
+                "optical_per_log": 0.9301868311298125,
+                "rms_error_rad_s": 0.09288750805738147
+              },
+              "roll_ccw_from_behind": {
+                "correlation": 0.8434887482681468,
+                "optical_per_log": 0.6015259563221806,
+                "rms_error_rad_s": 0.05246417907195955
+              }
+            },
+            "held_out": {
+              "pan_left": {
+                "correlation": 0.9957860210526038,
+                "optical_per_log": 1.1439272948072872,
+                "rms_error_rad_s": 0.11488747198532412
+              },
+              "tilt_down": {
+                "correlation": 0.9693628218646957,
+                "optical_per_log": 0.8139150525846659,
+                "rms_error_rad_s": 0.08796848915815117
+              },
+              "roll_ccw_from_behind": {
+                "correlation": 0.945715738533352,
+                "optical_per_log": 0.7471167996611185,
+                "rms_error_rad_s": 0.06834354036129807
+              }
+            }
+          },
+          "physical_provenance_verified": false
+        },
+        "all_valid_corr": [
+          0.9923,
+          0.98252,
+          0.9352
+        ],
+        "fast_pan_frames": 25,
+        "fast_pan_matched": 25,
+        "fast_pan_median_abs": [
+          65.525,
+          90.27,
+          102.495
+        ]
+      }
+    },
+    "DSC_0913": {
+      "camera": {
+        "Model": "NIKON Z 8",
+        "Software": "NIKON Z 8 Ver.04.76",
+        "VideoFrameRate": 23.976,
+        "Duration": "27.78 s",
+        "FrameWidth": 4128,
+        "FrameHeight": 2752,
+        "ImageWidth": 4140,
+        "ImageHeight": 2756,
+        "ExposureTime": "1/250",
+        "FocalLength": "26.0 mm",
+        "LensModel": "NIKKOR Z 26mm f/2.8",
+        "VibrationReduction": "On",
+        "VRMode": "Sport",
+        "ElectronicVR": "Off"
+      },
+      "sha256": {
+        "DSC_0913.GCSV": "0a166baec286573649e1bf0f8c5a351c8b0d1fc6c6ece773f733379a8233dfce",
+        "DSC_0913R.GCSV": "8758aaa00212cc4e9270854aae03ee73eb7f2ceff052a34343825f953ce39ae3",
+        "DSC_0913.GYR": "560eefc4f8b39afa785af76444c8ff43204c58fba6c0ffd80546b3e7d2cbb6e5",
+        "DSC_0913.MP4": "467ad62a0736c71c6293e8b0327c6be5a8cbc45ea9e7e79fe194a5b1ea22ae23",
+        "DSC_0913.NEV": "4a6c613ef7abf6488b330054a385b46a124d3e7109915fc58f6d2e032f4067a2"
+      },
+      "check": {
+        "movie": "DSC_0913.NEV",
+        "movie_bytes": 1434225664,
+        "issues": [],
+        "diagnostic": {
+          "file_open_us": 83961746,
+          "file_close_us": 113439817,
+          "replies": 3517,
+          "valid_intervals": 3516,
+          "invalid_time": 0,
+          "gaps": 0,
+          "overflow": 0,
+          "error": 0,
+          "alarm_posts": 3516,
+          "short_retries": 1,
+          "restarts": 0,
+          "last_stop": 1,
+          "measured_delays": 3515,
+          "delay_sum_us": 4043496,
+          "peak_delay_us": 2391,
+          "near_limit_pitch": 7,
+          "near_limit_yaw": 335,
+          "near_limit_roll": 22,
+          "raw_status": 7,
+          "raw_id": 66,
+          "raw_config": 1571,
+          "raw_restored": 1,
+          "raw_rows": 3520,
+          "raw_error": 0,
+          "raw_fifo": 2,
+          "raw_packets": 29192,
+          "raw_backlog": 35,
+          "raw_slow": 804,
+          "raw_peak_us": 18529,
+          "raw_phase_us": 2122,
+          "raw_wait_flags": 0
+        },
+        "log": {
+          "firmware": "04.76.g8",
+          "orientation": "yxz",
+          "sync": "NEV_open",
+          "origin_us": 0,
+          "requested_hz": 120,
+          "mean_hz_after_500ms": 120.001,
+          "intervals_7_to_11ms_percent": 100.0,
+          "largest_interval_after_500ms_us": 9195,
+          "longest_slow_run_after_500ms": 0,
+          "samples_at_65_dps": {
+            "pitch": 7,
+            "yaw": 336,
+            "roll": 22
+          },
+          "rows": 3516,
+          "first_us": 48719,
+          "last_us": 29346371,
+          "span_s": 29.297652,
+          "mean_hz": 119.975,
+          "smallest_interval_us": 7570,
+          "largest_interval_us": 14248,
+          "rates_vary": true
+        },
+        "independent_gyro": {
+          "status": "streaming",
+          "who_am_i": "0x42",
+          "power_before": "0x23",
+          "gyro_config": "0x6",
+          "axes": "Gyroflow xYz, camera-calibrated Q4 counts",
+          "calibration": "z8_0911_v1",
+          "file": "DSC_0913R.GCSV",
+          "rows": 3520,
+          "mean_hz": 119.999,
+          "largest_gap_us": 9261,
+          "clock": "fifo_estimated_us",
+          "end_shortfall_us": 22315,
+          "span_s": 29.325359,
+          "first_us": 130397,
+          "last_us": 29455756,
+          "intervals_7_to_11ms_percent": 100.0,
+          "changed_rows": 3519,
+          "rows_over_66_dps": 377,
+          "abs_peak_dps_xyz": [
+            120.88,
+            83.27,
+            68.55
+          ]
+        },
+        "status": "structure_ok"
+      },
+      "import_test": {
+        "rows": 3520,
+        "max_error_us": 1.0,
+        "max_error_dps": 2.842170943040401e-14
+      },
+      "interval_range_ms": [
+        7.76,
+        9.261
+      ],
+      "errors_dps": {
+        "rows": [
+          2878,
+          3412,
+          3363
+        ],
+        "native_med_abs": [
+          23.03638,
+          1.22485,
+          1.14606
+        ],
+        "g8_med_abs": [
+          0.52722,
+          0.25285,
+          0.12728
+        ],
+        "g8_signed": [
+          -0.52722,
+          -0.21538,
+          0.115
+        ],
+        "correlation": [
+          0.999924,
+          0.999813,
+          0.999916
+        ]
+      },
+      "early_dps": {
+        "rows": [
+          702,
+          702,
+          702
+        ],
+        "native_med_abs": [
+          22.93654,
+          1.19958,
+          1.1967
+        ],
+        "g8_med_abs": [
+          0.47713,
+          0.2421,
+          0.09203
+        ],
+        "g8_signed": [
+          -0.47713,
+          -0.23148,
+          0.07514
+        ],
+        "correlation": [
+          0.999809,
+          0.999259,
+          0.999681
+        ]
+      },
+      "later_dps": {
+        "rows": [
+          2116,
+          2650,
+          2601
+        ],
+        "native_med_abs": [
+          23.09877,
+          1.23964,
+          1.11924
+        ],
+        "g8_med_abs": [
+          0.5515,
+          0.25549,
+          0.13942
+        ],
+        "g8_signed": [
+          -0.5515,
+          -0.20795,
+          0.12615
+        ],
+        "correlation": [
+          0.99993,
+          0.999834,
+          0.999925
+        ]
+      },
+      "optical": {
+        "n": 399,
+        "total": 665,
+        "mapping": [
+          "xYz",
+          "xYz",
+          "xYz"
+        ],
+        "fit": {
+          "consistent_with_image_motion": false,
+          "reasons": [
+            "held_out correlation below 0.85",
+            "held_out angular gain outside 0.8 to 1.2",
+            "held_out residual exceeds 45 percent of optical variation"
+          ],
+          "consistent_as_labeled": false,
+          "candidate_gyroflow_1_7_1_preset": null,
+          "candidate_orientation": "xYz",
+          "header_orientation": "xYz",
+          "agrees_with_header": true,
+          "axis_score_margin": 0.2693364392369668,
+          "log_time_minus_video_time_ms": 399.0,
+          "log_first_ms": 130.397,
+          "gyroflow_offset_if_first_sample_zero_ms": -268.603,
+          "search_limit_ms": 800,
+          "grid_step_ms": 1,
+          "frames_compared": 389,
+          "first_frame_interval_s": 2.0854166666666667,
+          "last_frame_interval_s": 27.736041666666665,
+          "axes": {
+            "fit": {
+              "pan_left": {
+                "correlation": 0.9894988782664143,
+                "optical_per_log": 1.085334810264755,
+                "rms_error_rad_s": 0.11973164179244226
+              },
+              "tilt_down": {
+                "correlation": 0.9684443080203078,
+                "optical_per_log": 0.9536801672311968,
+                "rms_error_rad_s": 0.08084441911115833
+              },
+              "roll_ccw_from_behind": {
+                "correlation": 0.9791976225084524,
+                "optical_per_log": 0.857680044437503,
+                "rms_error_rad_s": 0.09633431421178996
+              }
+            },
+            "held_out": {
+              "pan_left": {
+                "correlation": 0.9967967028517095,
+                "optical_per_log": 1.3286175310210446,
+                "rms_error_rad_s": 0.1916506512153764
+              },
+              "tilt_down": {
+                "correlation": 0.9930318209343759,
+                "optical_per_log": 1.1452269177768002,
+                "rms_error_rad_s": 0.06790427529333741
+              },
+              "roll_ccw_from_behind": {
+                "correlation": 0.45103061655949045,
+                "optical_per_log": 0.513031528149374,
+                "rms_error_rad_s": 0.0845586005663879
+              }
+            }
+          },
+          "physical_provenance_verified": false
+        },
+        "all_valid_corr": [
+          0.98662,
+          0.9769,
+          0.96542
+        ],
+        "fast_pan_frames": 25,
+        "fast_pan_matched": 25,
+        "fast_pan_median_abs": [
+          65.529,
+          99.0,
+          104.72
+        ]
+      }
+    }
+  }
+}

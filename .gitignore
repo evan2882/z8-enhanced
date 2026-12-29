@@ -1,0 +1,13 @@
+/build/
+/.venv/
+.DS_Store
+__pycache__/
+*.py[cod]
+*.[bB][iI][nN]
+*.[nN][eE][vV]
+*.[nN][eE][fF]
+*.[mM][pP]4
+*.[mM][oO][vV]
+*.[gG][cC][sS][vV]
+*.[gG][cC][tT]
+*.[gG][yY][rR]
