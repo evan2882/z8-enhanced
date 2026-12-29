@@ -1,4 +1,6 @@
-# Nikon Z8 N-RAW gyro research · G8
+# Nikon Z8 N-RAW gyro research
+
+**G9 camera result.** One 18.90-second 8.3K Open Gate 50p take recorded 945 distinct RAW pictures and an independent gyro track averaging **248.709 Hz**. Gyroflow imported all 5,027 readings. This update includes the G9 sidecar checker, portable writer changes, and measurements. [G9 test report](docs/camera-g9.md) · [Measurements](docs/camera-g9.json)
 
 ## ⚠️ Experimental and not thoroughly tested. Use with extreme caution.
 
@@ -8,6 +10,8 @@
 > **Experimental camera firmware can stop recording, corrupt footage, or leave the camera unable to start.** Downgrade and recovery are unverified. If you already use an experimental build, back up your footage, use a spare card, and play back short test recordings before relying on it.
 >
 > **Check the footage and gyro data separately.** A passing sidecar check confirms the log structure and timing checks only. Review the video for recording errors and preview stabilization in Gyroflow before relying on the result.
+
+## G8 reference
 
 G8 recorded a separate 120 Hz gyro stream alongside N-RAW on one Nikon Z8 with Sport VR enabled. This repository contains the portable GCSV writer, desktop log checker, host tests, and measured camera results. Run the checker and tests on a computer. The camera interface and firmware installer are outside this repository’s scope.
 
@@ -37,7 +41,7 @@ Use Python 3.10 or newer. Keep the NEV and its sidecars in one directory with th
 python3 check_take.py /path/to/DSC_1234.NEV
 ```
 
-For independent G8 capture, check for `structure_ok`, firmware `04.76.g8`, calibration `z8_0911_v1`, and independent cadence near 120 Hz in the JSON output. The checker returns 0 for a structural pass, 1 when the results need review, and 2 for invalid input or a read failure. It checks sidecar contents and the NEV size. Review the footage separately for damaged frames. A leftover `.GCT` or a stale sidecar from a reused filename can make a take unsuitable for stabilization.
+For independent capture, check for `structure_ok`, calibration `z8_0911_v1`, and the independent cadence in the JSON output. G8 (`04.76.g8`) targets 120 Hz. G9 (`04.99.g9`) targets 250 Hz from its FIFO and flags the 120 Hz direct-read fallback for review. The checker returns 0 for a structural pass, 1 when the results need review, and 2 for invalid input or a read failure. It checks sidecar contents and the NEV size. Review the footage separately for damaged frames. A leftover `.GCT` or a stale sidecar from a reused filename can make a take unsuitable for stabilization.
 
 ### Open the log in Gyroflow
 
@@ -59,7 +63,9 @@ cc -std=c11 -O2 -Wall -Wextra -Werror -Isrc -pthread \
 ./build/gyro-threads
 ```
 
-The physical comparison can be recomputed with Python and NumPy if you have the original six sidecars. See the [reproduction instructions](docs/camera-g8.md#recheck-the-evidence).
+The G9 writer patch builds against the same host tests. [G9 test instructions](docs/camera-g9.md#run-the-g9-writer-tests)
+
+Recompute the G8 comparison with Python, NumPy and the original six sidecars. [G8 reproduction instructions](docs/camera-g8.md#recheck-the-evidence)
 
 ## Scope and risk
 

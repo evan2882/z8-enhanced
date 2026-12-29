@@ -1,0 +1,93 @@
+{
+  "date": "2026-12-29",
+  "take": {
+    "id": "DSC_0944",
+    "body": "Nikon Z8",
+    "lens": "NIKKOR Z 26mm f/2.8",
+    "vibration_reduction": "on",
+    "firmware": "04.99.g9",
+    "build_sha256": "495684126648f60254ef65b6aacda428bc180bb5bcb214b42a95d287d5839506"
+  },
+  "video": {
+    "format": "8.3K 3:2 Open Gate N-RAW",
+    "dimensions": [
+      8268,
+      5512
+    ],
+    "fps": 50,
+    "duration_s": 18.9,
+    "distinct_raw_pictures": 945,
+    "distinct_green_signatures": 945,
+    "continuous_video_timestamps": true,
+    "audio_duration_s": 18.9,
+    "writer_reason": 0,
+    "writer_status": 0,
+    "band_metric_peak": 0.0066985385767745495,
+    "detected_dark_frame_count": 0
+  },
+  "independent_gyro": {
+    "nominal_hz": 250,
+    "measured_hz": 248.709,
+    "duration_s": 20.208368,
+    "readings": 5027,
+    "interval_us_min_mean_median_max": [
+      3880.0,
+      4020.765618782332,
+      4019.0,
+      4120.0
+    ],
+    "fifo_packets": 20109,
+    "combined_packets": 20108,
+    "trailing_packets": 1,
+    "max_fifo_backlog": 44,
+    "fifo_cleanup_verified": true,
+    "power_restored": true,
+    "body_vr_steady_hz": 120.0,
+    "overflow": 0,
+    "file_error": 0,
+    "orientation": "xYz",
+    "calibration": "z8_0911_v1"
+  },
+  "gyroflow_import": {
+    "app_version": "1.6.3",
+    "rows": 5027,
+    "timestamp_max_difference_us_after_rebasing": 1.0,
+    "rate_max_difference_deg_s": 1.4210854715202004e-14
+  },
+  "stabilization_preview": {
+    "source": "Square-pixel 3:2 conversion of the camera MP4 proxy",
+    "lens_model": "Rectilinear estimate from 26 mm focal length and 35.9 mm image width",
+    "rolling_shutter_correction_ms": 0,
+    "integration_method": 3,
+    "fov": 0.995,
+    "fixed_crop_ratio_tuned": 1.23,
+    "offset_ms_direct": -252,
+    "offset_ms_tuned": -254,
+    "default_smoothing_direct": 0.18,
+    "default_smoothing_tuned": 0.195,
+    "axis_gain_broadband_xyz": [
+      0.9,
+      0.7,
+      0.45
+    ],
+    "axis_gain_additional_low_frequency_xyz": [
+      0,
+      0.09,
+      0.165
+    ],
+    "low_frequency_gaussian_sigma_ms": 90,
+    "sample_time_query_shift_ms_xyz": [
+      2,
+      0,
+      -34
+    ],
+    "matched_frame_pairs": 898,
+    "angular_rate_highpass_gaussian_sigma_ms": 100,
+    "rms_short_term_image_motion_deg_s": {
+      "original": 7.207,
+      "direct": 4.954,
+      "tuned": 3.371
+    },
+    "tuned_reduction_percent": 53.23
+  }
+}

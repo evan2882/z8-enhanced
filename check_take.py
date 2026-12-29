@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-only
-"""Read-only inspection for one 04.76.g1–g8 NEV and its neighboring sidecars."""
+"""Read-only checks for Z8 04.76.g1–g8 and 04.99.g9 gyro sidecars."""
 
 import argparse
 import json
@@ -13,7 +13,8 @@ DATA_ROW = re.compile(r"\d+,-?\d+,-?\d+,-?\d+")
 # shortest accepted 2 ms request interval. The endpoints are asymmetric.
 MIN_RATE, MAX_RATE = -3490659, 3490552
 MIN_INTERVAL_US = 2000
-VERSIONS = tuple(f"04.76.g{n}" for n in range(1, 9))
+G9 = "04.99.g9"
+VERSIONS = tuple(f"04.76.g{n}" for n in range(1, 9)) + (G9,)
 TIMED = VERSIONS[3:]
 INDEPENDENT = VERSIONS[5:]
 
@@ -68,7 +69,7 @@ def inspect_log(path, movie, *, estimated=False):
     }
     if estimated:
         if version not in VERSIONS[4:] or not trial:
-            raise ValueError("Expected a marked g5–g8 turn estimate")
+            raise ValueError("Expected a marked Body VR turn estimate")
         expected.update(id="Z8_BodyVR_turn_estimate", src="body_plus_estimate", calibration="turn_estimate")
     for key, value in expected.items():
         if header.get(key) != value:
@@ -163,7 +164,7 @@ def inspect_report(path, movie):
             required.update({"estimated_axes", "estimate_error"})
         elif version in INDEPENDENT and "raw_status" in note:
             required.update({"raw_status", "raw_id", "raw_config", "raw_restored", "raw_rows", "raw_error"})
-            if version in ("04.76.g7", "04.76.g8"):
+            if version in ("04.76.g7", "04.76.g8", G9):
                 required.update({"raw_fifo", "raw_packets", "raw_backlog", "raw_slow", "raw_peak_us",
                                  "raw_phase_us", "raw_wait_flags"})
     if set(note) != required or not all(v.isdecimal() for v in note.values()):
@@ -213,17 +214,29 @@ RAW_STATES = {
 def inspect_raw(result, path, movie, note):
     issues = result["issues"]
     status = note["raw_status"]
+    version = result["log"]["firmware"]
     info = result["independent_gyro"] = {
         "status": RAW_STATES.get(status, "unknown"), "who_am_i": hex(note["raw_id"]),
         "power_before": hex(note["raw_config"] & 255), "gyro_config": hex(note["raw_config"] >> 8),
         "axes": "native sensor XYZ, not aligned to the camera",
     }
     fifo = note.get("raw_fifo", 0)
+    averaged_fifo = version == G9 and fifo == 2
+    target = 250 if averaged_fifo else 120
     if fifo not in (0, 2):
         issues.append("FIFO restoration was not verified.")
-    if fifo and status == 7 and (not 0 < note["raw_backlog"] <= 192 or
-                                not 7*(note["raw_rows"]-1) < note["raw_packets"] <= 10*note["raw_rows"]+8):
-        issues.append("Packet counts are inconsistent with 1 kHz capture.")
+    if version == G9 and not averaged_fifo:
+        issues.append("The independent gyro did not reach the 200 Hz stabilization minimum.")
+    if fifo and status == 7:
+        packets = note["raw_packets"]
+        rows = note["raw_rows"]
+        if averaged_fifo:
+            plausible = packets // 4 == rows
+            info.update(combined_packets=rows * 4, trailing_packets=packets - rows * 4)
+        else:
+            plausible = 7 * (rows - 1) < packets <= 10 * rows + 8
+        if not plausible or not 0 < note["raw_backlog"] <= 192:
+            issues.append("Packet counts are inconsistent with 1 kHz capture.")
     if status != 7:
         issues.append(f"Independent gyro reported {info['status']}.")
     if note["raw_error"]:
@@ -242,9 +255,9 @@ def inspect_raw(result, path, movie, note):
     hdr = fields(source, ",", "t,gx,gy,gz")
     expected = dict(version="1.3", id="Z8_posture_ICM42605", vendor="TDK", orientation="XYZ",
                     tscale="0.000001", gscale="0.001065264436", mode="video", src="posture_gyro",
-                    ibis_comp="0", firmware=result["log"]["firmware"], calibration="native_unmapped", sync="NEV_open",
-                    requested_hz="120", clock="fifo_estimated_us" if fifo else "read_midpoint_us")
-    calibrated = result["log"]["firmware"] == "04.76.g8"
+                    ibis_comp="0", firmware=version, calibration="native_unmapped", sync="NEV_open",
+                    requested_hz=str(target), clock="fifo_estimated_us" if fifo else "read_midpoint_us")
+    calibrated = version in ("04.76.g8", G9)
     counts = 524288 if calibrated else 32768
     limits = (575575, 528320, 540394) if calibrated else (32767,) * 3
     if calibrated:
@@ -254,6 +267,8 @@ def inspect_raw(result, path, movie, note):
         raise ValueError("Unexpected raw gyro header or movie name.")
     peaks = [0, 0, 0]
     first = last = maximum = good = changed = above = count = 0
+    interval_min, interval_max = (3800, 4200) if averaged_fifo else (7000, 11000)
+    prior = None
     for line in source:
         if not DATA_ROW.fullmatch(line):
             raise ValueError("Malformed raw gyro sample.")
@@ -264,8 +279,9 @@ def inspect_raw(result, path, movie, note):
         if not count:
             first = t
         else:
-            maximum = max(maximum, t - last)
-            good += 7000 <= t - last <= 11000
+            interval = t - last
+            maximum = max(maximum, interval)
+            good += interval_min <= interval <= interval_max
             changed += values != prior
         last, prior = t, values
         count += 1
@@ -279,11 +295,17 @@ def inspect_raw(result, path, movie, note):
         issues.append("Independent gyro coverage starts late or ends early.")
     info.update(file=path.name, rows=count, mean_hz=round(hz, 3), largest_gap_us=maximum,
                 clock=hdr["clock"], end_shortfall_us=tail, span_s=(last-first)/1e6,
-                first_us=first, last_us=last, intervals_7_to_11ms_percent=round(good*100/(count-1), 2),
+                first_us=first, last_us=last,
                 changed_rows=changed, rows_over_66_dps=above,
                 abs_peak_dps_xyz=[round(v * 2000 / counts, 2) for v in peaks])
-    if last - first < 1500000 or not 119 <= hz <= 121 or good < .95 * (count-1) or maximum > 20000:
-        issues.append("Independent 120 Hz cadence was not confirmed.")
+    interval_metric = "intervals_3p8_to_4p2ms_percent" if averaged_fifo else "intervals_7_to_11ms_percent"
+    info[interval_metric] = round(good * 100 / (count - 1), 2)
+    if version == G9:
+        info["requested_hz"] = target
+    tolerance = 5 if averaged_fifo else 1
+    gap_limit = 6000 if averaged_fifo else 20000
+    if last - first < 1500000 or abs(hz - target) > tolerance or good < .95 * (count - 1) or maximum > gap_limit:
+        issues.append(f"Independent {target} Hz cadence was not confirmed.")
     if not changed:
         issues.append("Independent gyro samples are constant.")
 
@@ -370,6 +392,8 @@ def inspect_take(movie):
                 issues.append("At least one interval exceeds 200 ms.")
         except ValueError as exc:
             issues.append(str(exc))
+    if result.get("log", {}).get("firmware") == G9 and "independent_gyro" not in result:
+        issues.append("No independent stabilization track. Check GYRO120.ON and GYRORAW.ON.")
     result["status"] = "review" if issues else "structure_ok"
     return result
 

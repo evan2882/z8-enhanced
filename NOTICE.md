@@ -8,6 +8,8 @@ This publication contains the host-testable GCSV writer and checker from the loc
 
 Publication changes, 29 December 2026. The portable writer, header, host tests and log checker retain their source. The camera comparison script was adapted to the standalone file layout. The validation notes were edited for public use. The camera firmware, camera-specific port and private recording files are excluded.
 
+G9 publication, 29 December 2026. The portable writer and header changes are derived from the local 04.99.g9 build. The checker adds support for its 250 Hz FIFO sidecar. The G9 report records the camera measurements and the Gyroflow comparison settings. [Portable writer patch](src/gyro-g9.patch) · [G9 report](docs/camera-g9.md)
+
 ## Firmware provenance and validation tools
 
 | Project | Role |
