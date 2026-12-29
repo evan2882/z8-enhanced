@@ -1,5 +1,14 @@
 # Nikon Z8 N-RAW gyro research · G8
 
+## ⚠️ Experimental and not thoroughly tested. Use with extreme caution.
+
+> [!WARNING]
+> **Do not rely on G8 for paid, critical, or unrepeatable shoots.** Camera testing covered only two short 23.976 fps N-RAW clips on one Nikon Z8 with one lens. Long takes, other camera bodies, firmware versions, and recording modes remain unverified. Passing the desktop tests gives no assurance of reliable camera operation.
+>
+> **Experimental camera firmware can stop recording, corrupt footage, or leave the camera unable to start.** Downgrade and recovery are unverified. If you already use an experimental build, back up your footage, use a spare card, and play back short test recordings before relying on it.
+>
+> **Check the footage and gyro data separately.** A passing sidecar check confirms the log structure and timing checks only. Review the video for recording errors and preview stabilization in Gyroflow before relying on the result.
+
 G8 recorded a separate 120 Hz gyro stream alongside N-RAW on one Nikon Z8 with Sport VR enabled. This repository contains the portable GCSV writer, desktop log checker, host tests, and measured camera results. Run the checker and tests on a computer. The camera interface and firmware installer are outside this repository’s scope.
 
 | On-camera result | DSC_0912 | DSC_0913 |
